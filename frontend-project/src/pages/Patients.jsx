@@ -43,42 +43,42 @@ const Patients = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">
             Patients Management
           </h1>
-          <p className="text-gray-600 mt-1">Manage all registered patients</p>
+          <p className="text-gray-500 text-sm mt-1">Manage all registered patients</p>
         </div>
         <button
           onClick={() => setShowModal(true)}
-          className="btn-primary flex items-center gap-2"
+          className="btn-primary flex items-center gap-2 touch-target"
         >
-          <UserPlus className="w-5 h-5" />
+          <UserPlus className="w-4 h-4" />
           Add Patient
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
         {patients.map((patient) => (
-          <div key={patient.patientId} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300">
-            <div className="bg-gradient-to-r from-cyan-600 to-blue-600 p-4 text-white">
+          <div key={patient.patientId} className="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+            <div className="bg-primary-blue px-4 py-3 text-white">
               <div className="flex items-center gap-3">
-                <User className="w-8 h-8" />
-                <div>
-                  <h3 className="font-bold">{patient.names}</h3>
-                  <p className="text-sm opacity-90">ID: {patient.patientId}</p>
+                <User className="w-6 h-6" />
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-sm truncate">{patient.names}</h3>
+                  <p className="text-xs opacity-80">ID: {patient.patientId}</p>
                 </div>
               </div>
             </div>
-            <div className="p-4 space-y-2">
+            <div className="p-3 sm:p-4 space-y-2">
               <div className="flex items-center gap-2 text-gray-600">
-                <Phone className="w-4 h-4" />
+                <Phone className="w-4 h-4 text-gray-400" />
                 <span className="text-sm">{patient.phone}</span>
               </div>
               <div className="flex items-center gap-2 text-gray-600">
-                <Users className="w-4 h-4" />
+                <Users className="w-4 h-4 text-gray-400" />
                 <span className="text-sm">Registered: {new Date(patient.created_at).toLocaleDateString()}</span>
               </div>
             </div>
@@ -88,15 +88,15 @@ const Patients = () => {
 
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl p-8 w-full max-w-md">
-            <h2 className="text-2xl font-bold mb-4">Add New Patient</h2>
+          <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+            <h2 className="text-lg font-bold mb-4">Add New Patient</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <input
                 type="text"
                 placeholder="Patient ID (e.g., P004)"
                 value={formData.patientId}
                 onChange={(e) => setFormData({ ...formData, patientId: e.target.value })}
-                className="input-field"
+                className="input"
                 required
               />
               <input
@@ -104,7 +104,7 @@ const Patients = () => {
                 placeholder="Full Names"
                 value={formData.names}
                 onChange={(e) => setFormData({ ...formData, names: e.target.value })}
-                className="input-field"
+                className="input"
                 required
               />
               <input
@@ -112,14 +112,14 @@ const Patients = () => {
                 placeholder="Phone Number"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="input-field"
+                className="input"
                 required
               />
               <div className="flex gap-3">
-                <button type="submit" disabled={loading} className="btn-primary flex-1">
+                <button type="submit" disabled={loading} className="btn-primary flex-1 touch-target">
                   {loading ? 'Adding...' : 'Add Patient'}
                 </button>
-                <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+                <button type="button" onClick={() => setShowModal(false)} className="btn-secondary touch-target">
                   Cancel
                 </button>
               </div>

@@ -4,20 +4,52 @@
 
 @layer base {
   body {
-    @apply bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen;
+    @apply bg-gray-50 text-gray-800 antialiased;
+  }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-blue ring-offset-2;
   }
 }
 
 @layer components {
+  button, a, [role="button"] {
+    @apply min-h-[44px] min-w-[44px];
+  }
   .card {
-    @apply bg-white rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-all duration-300;
+    @apply bg-white border border-gray-200 rounded-lg shadow-sm;
   }
-  
+  .card-header {
+    @apply bg-primary-blue text-white px-4 py-3 rounded-t-lg;
+  }
+  .input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue text-sm;
+  }
   .btn-primary {
-    @apply bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-6 py-2 rounded-lg hover:from-cyan-700 hover:to-blue-700 transition-all duration-300 shadow-md hover:shadow-xl;
+    @apply bg-primary-blue text-white px-4 py-2 rounded-md hover:bg-primary-blue/90 transition-colors text-sm font-medium;
   }
-  
-  .input-field {
-    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent outline-none transition-all;
+  .btn-secondary {
+    @apply border border-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-50 transition-colors text-sm font-medium;
   }
+  .btn-danger {
+    @apply border border-red-500 text-red-500 px-4 py-2 rounded-md hover:bg-red-50 transition-colors text-sm font-medium;
+  }
+  .btn-success {
+    @apply bg-primary-green text-white px-4 py-2 rounded-md hover:bg-primary-green/90 transition-colors text-sm font-medium;
+  }
+  .skeleton {
+    @apply bg-gray-100 rounded animate-pulse;
+  }
+  .skeleton-text {
+    @apply skeleton h-4 w-full;
+  }
+  .skeleton-card {
+    @apply skeleton h-32 w-full rounded-lg;
+  }
+}
+
+@layer utilities {
+  input, select, textarea { font-size: 16px; }
+  * { -webkit-tap-highlight-color: transparent; }
+  .touch-target { min-height: 44px; min-width: 44px; }
+  .touch-target-sm { min-height: 36px; min-width: 36px; }
 }

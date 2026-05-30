@@ -10,6 +10,10 @@ import Doctors from './pages/Doctors';
 import Appointments from './pages/Appointments';
 import Payments from './pages/Payments';
 import Reports from './pages/Reports';
+import Services from './pages/Services';
+import Medicine from './pages/pharmacy/Medicine';
+import Prescriptions from './pages/pharmacy/Prescriptions';
+import PharmacyDashboard from './pages/pharmacy/PharmacyDashboard';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -26,7 +30,7 @@ function App() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-screen">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-cyan-600"></div>
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-primary-blue"></div>
       </div>
     );
   }
@@ -49,6 +53,10 @@ function App() {
             <Route path="/appointments" element={<Appointments />} />
             <Route path="/payments" element={<Payments />} />
             <Route path="/reports" element={<Reports />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/pharmacy" element={<PharmacyDashboard />} />
+            <Route path="/pharmacy/medicine" element={<Medicine />} />
+            <Route path="/pharmacy/prescriptions" element={<Prescriptions />} />
           </Route>
         </Route>
       </Routes>

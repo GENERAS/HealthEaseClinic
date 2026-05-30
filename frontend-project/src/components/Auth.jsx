@@ -56,21 +56,21 @@ const Auth = ({ setIsAuthenticated }) => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cyan-50 via-blue-50 to-indigo-50">
-      <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-2xl p-8 w-full max-w-md transform transition-all">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6 w-full max-w-md mx-4">
         <button
           onClick={() => navigate('/')}
-          className="flex items-center gap-2 text-gray-600 hover:text-cyan-600 mb-6 transition-colors"
+          className="flex items-center gap-2 text-gray-600 hover:text-primary-blue mb-6"
         >
           <ArrowLeft className="w-5 h-5" />
           Back to Home
         </button>
 
-        <div className="text-center mb-8">
-          <div className="inline-flex p-3 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-full mb-4">
-            <Stethoscope className="w-12 h-12 text-white" />
+        <div className="text-center mb-6">
+          <div className="inline-flex p-3 bg-primary-blue rounded-full mb-3">
+            <Stethoscope className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
+          <h1 className="text-2xl font-bold text-gray-800">
             HealthEase Clinic
           </h1>
           <p className="text-gray-600 mt-2">
@@ -97,7 +97,7 @@ const Auth = ({ setIsAuthenticated }) => {
               type="text"
               value={formData.username}
               onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent outline-none transition-all"
+              className="input"
               required
               placeholder="Choose a username"
             />
@@ -109,7 +109,7 @@ const Auth = ({ setIsAuthenticated }) => {
               type="password"
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent outline-none transition-all"
+              className="input"
               required
               placeholder={isLogin ? "Enter your password" : "Minimum 6 characters"}
               minLength={!isLogin ? 6 : undefined}
@@ -123,7 +123,7 @@ const Auth = ({ setIsAuthenticated }) => {
                 type="password"
                 value={formData.confirmPassword}
                 onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent outline-none transition-all"
+                className="input"
                 required
                 placeholder="Confirm your password"
               />
@@ -133,7 +133,7 @@ const Auth = ({ setIsAuthenticated }) => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white py-2 rounded-lg hover:from-cyan-700 hover:to-blue-700 transition-all duration-300 shadow-md hover:shadow-xl disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full btn-primary touch-target flex items-center justify-center gap-2"
           >
             {isLogin ? <LogIn className="w-5 h-5" /> : <UserPlus className="w-5 h-5" />}
             {loading ? (isLogin ? 'Logging in...' : 'Creating account...') : (isLogin ? 'Login' : 'Register')}
@@ -148,7 +148,7 @@ const Auth = ({ setIsAuthenticated }) => {
               setSuccess('');
               setFormData({ username: '', password: '', confirmPassword: '' });
             }}
-            className="text-cyan-600 hover:text-cyan-700 text-sm font-medium"
+            className="text-primary-blue hover:text-primary-blue/80 text-sm font-medium"
           >
             {isLogin ? "Don't have an account? Register here" : "Already have an account? Login here"}
           </button>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Users, Stethoscope, Calendar, DollarSign, TrendingUp, Activity } from 'lucide-react';
 import { LineChart, Line, Area, AreaChart, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import QueueDisplay from '../components/QueueDisplay';
 
 const Dashboard = () => {
   const [stats, setStats] = useState({ patients: 0, doctors: 0, appointments: 0, revenue: 0 });
@@ -35,84 +36,96 @@ const Dashboard = () => {
   ];
 
   const statCards = [
-    { title: 'Total Patients', value: stats.patients, icon: Users, color: 'from-blue-500 to-cyan-500', gradient: 'bg-gradient-to-r' },
-    { title: 'Total Doctors', value: stats.doctors, icon: Stethoscope, color: 'from-green-500 to-teal-500', gradient: 'bg-gradient-to-r' },
-    { title: 'Appointments', value: stats.appointments, icon: Calendar, color: 'from-purple-500 to-pink-500', gradient: 'bg-gradient-to-r' },
-    { title: 'Revenue (RWF)', value: `${stats.revenue.toLocaleString()}`, icon: DollarSign, color: 'from-orange-500 to-red-500', gradient: 'bg-gradient-to-r' },
+    { title: 'Total Patients', value: stats.patients, icon: Users, bg: 'bg-blue-500' },
+    { title: 'Total Doctors', value: stats.doctors, icon: Stethoscope, bg: 'bg-primary-green' },
+    { title: 'Appointments', value: stats.appointments, icon: Calendar, bg: 'bg-purple-600' },
+    { title: 'Revenue (RWF)', value: `${stats.revenue.toLocaleString()}`, icon: DollarSign, bg: 'bg-accent-orange' },
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">
             Dashboard
           </h1>
-          <p className="text-gray-600 mt-1">Welcome back! Here's your clinic overview</p>
+          <p className="text-gray-500 text-sm mt-1">Welcome back! Here's your clinic overview</p>
         </div>
-        <div className="bg-white rounded-lg px-4 py-2 shadow-md">
+        <div className="bg-white border border-gray-200 rounded-md px-3 py-2">
           <div className="flex items-center gap-2">
-            <Activity className="text-cyan-600" />
-            <span className="text-sm text-gray-600">Live Updates</span>
+            <Activity className="w-4 h-4 text-primary-blue" />
+            <span className="text-xs text-gray-500">Live Updates</span>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {statCards.map((stat, index) => {
-          const Icon = stat.icon;
-          return (
-            <div key={index} className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-gray-500 text-sm">{stat.title}</p>
-                  <p className="text-2xl font-bold text-gray-800 mt-2">{stat.value}</p>
-                </div>
-                <div className={`${stat.gradient} ${stat.color} p-3 rounded-full`}>
-                  <Icon className="w-6 h-6 text-white" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {loading ? (
+          <>
+            {[1,2,3,4].map(i => <div key={i} className="skeleton h-24 rounded-lg"></div>)}
+          </>
+        ) : (
+          statCards.map((stat, index) => {
+            const Icon = stat.icon;
+            return (
+              <div key={index} className="bg-white border border-gray-200 rounded-lg shadow-sm p-4">
+                <div className="flex items-center justify-between">
+                  <div className="min-w-0">
+                    <p className="text-gray-500 text-xs">{stat.title}</p>
+                    <p className="text-xl sm:text-2xl font-bold text-gray-800 mt-1 truncate">{stat.value}</p>
+                  </div>
+                  <div className={`${stat.bg} p-2.5 rounded-md flex-shrink-0`}>
+                    <Icon className="w-5 h-5 text-white" />
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })
+        )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-2xl shadow-lg p-6">
-          <h2 className="text-xl font-bold mb-4">Revenue Trend</h2>
-          <ResponsiveContainer width="100%" height={300}>
-            <AreaChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="month" />
-              <YAxis />
-              <Tooltip />
-              <Area type="monotone" dataKey="revenue" stroke="#0891B2" fill="#0891B233" />
-            </AreaChart>
-          </ResponsiveContainer>
+      <QueueDisplay />
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-4 sm:p-6">
+          <h2 className="text-base sm:text-lg font-bold mb-4">Revenue Trend</h2>
+          <div className="h-48 sm:h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={chartData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#E9ECEF" />
+                <XAxis dataKey="month" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} />
+                <Tooltip />
+                <Area type="monotone" dataKey="revenue" stroke="#0A5C8E" fill="#0A5C8E20" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-lg p-6">
-          <h2 className="text-xl font-bold mb-4">Appointment Trends</h2>
-          <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="month" />
-              <YAxis />
-              <Tooltip />
-              <Line type="monotone" dataKey="appointments" stroke="#10B981" strokeWidth={2} />
-            </LineChart>
-          </ResponsiveContainer>
+        <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-4 sm:p-6">
+          <h2 className="text-base sm:text-lg font-bold mb-4">Appointment Trends</h2>
+          <div className="h-48 sm:h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={chartData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#E9ECEF" />
+                <XAxis dataKey="month" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} />
+                <Tooltip />
+                <Line type="monotone" dataKey="appointments" stroke="#1B7B4A" strokeWidth={2} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
         </div>
       </div>
 
-      <div className="bg-gradient-to-r from-cyan-600 to-blue-600 rounded-2xl shadow-lg p-6 text-white">
+      <div className="bg-primary-blue rounded-lg shadow-sm p-4 sm:p-6 text-white">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-2xl font-bold">HealthEase Clinic</h3>
-            <p className="mt-2 opacity-90">Rubavu District, Western Province, Rwanda</p>
-            <p className="text-sm mt-1">Providing quality healthcare since 2025</p>
+            <h3 className="text-lg sm:text-xl font-bold">HealthEase Clinic</h3>
+            <p className="mt-1 opacity-90 text-sm">Rubavu District, Western Province, Rwanda</p>
+            <p className="text-xs mt-1 opacity-75">Providing quality healthcare since 2025</p>
           </div>
-          <Activity className="w-16 h-16 opacity-20" />
+          <Activity className="w-12 h-12 opacity-20" />
         </div>
       </div>
     </div>
